@@ -313,3 +313,24 @@ section.voices { background: linear-gradient(180deg, #fbf2df 0%, var(--paper) 10
 .hero .btn-ghost { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.75); color: var(--white); backdrop-filter: blur(4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
 .hero .btn-ghost:hover { background: rgba(255,255,255,.16); box-shadow: 0 12px 24px rgba(0,0,0,.25); }
 .sticky-cta { background: linear-gradient(135deg, #ffc65c 0%, #f5a623 48%, #ee8f0a 100%); box-shadow: 0 12px 28px rgba(238,143,10,.45), inset 0 1px 0 rgba(255,255,255,.55); }
+
+/* ============ Real photography (Shohrab: push design score up) ============ */
+.hero { background: linear-gradient(160deg, rgba(9,26,43,.95), rgba(15,42,67,.91) 55%, rgba(22,58,92,.88)), url('assets/img/hero.jpg') center / cover no-repeat, var(--navy); }
+.buy-card { overflow: hidden; padding: 0 0 22px; }
+.buy-card h3, .buy-card p { padding-left: 22px; padding-right: 22px; }
+.buy-photo { display: block; width: 100%; height: 148px; object-fit: cover; margin-bottom: 16px; }
+@media (max-width: 560px) {
+  .buy-card { padding-bottom: 14px; }
+  .buy-card h3, .buy-card p { padding-left: 12px; padding-right: 12px; }
+  .buy-photo { height: 84px; margin-bottom: 10px; }
+}
+
+/* ============ Tenants hero media ============ */
+.tenant-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+.hero-media { position: relative; }
+.hero-media img { display: block; width: 100%; height: 400px; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 48px rgba(0,0,0,.35); }
+.hero-badge { position: absolute; left: 16px; bottom: 16px; background: var(--white); color: var(--navy); font-weight: 700; font-size: 14.5px; padding: 10px 16px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+@media (max-width: 900px) {
+  .tenant-hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-media img { height: 240px; }
+}
