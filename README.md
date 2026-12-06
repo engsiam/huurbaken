@@ -5,6 +5,18 @@ their owners. Built for the Marstark Senior Web Developer — AI-Native Builder
 challenge (brief received Sat 5 Dec 2026, 22:08 UTC; deadline Sun 6 Dec 2026,
 22:08 UTC / Mon 7 Dec 2026, 04:08 Dhaka).
 
+**Live site:** https://huurbaken-app.netlify.app/
+
+## Video walkthrough
+
+[![Huurbaken — website walkthrough video](screenshots/video-thumbnail.jpg)](https://youtu.be/Q-v0ODUkRtU)
+
+▶ **Watch the 2-minute walkthrough:** https://youtu.be/Q-v0ODUkRtU — the offer
+calculator, the Dutch/English language switch, the sell-vs-rent comparison
+tool, the 3-step lead form, the tenants page, and the mobile view, shown live
+with narration explaining the brief and the business logic behind each extra
+feature.
+
 ## What was built
 
 - **Complete bilingual website** — English (default) + Dutch, working language
@@ -19,7 +31,8 @@ challenge (brief received Sat 5 Dec 2026, 22:08 UTC; deadline Sun 6 Dec 2026,
   (apartment 14, house 15, commercial 13, portfolio 14.5), shown as a ±10%
   range, with a clear "not a binding offer" disclaimer.
 - **Fully responsive:** desktop / tablet / mobile (sticky header collapses to a
-  hamburger menu under 900px; single-column grids under 900px/560px).
+  hamburger menu under 1120px; card grids show two compact cards side by side
+  on mobile).
 - **No build step:** plain HTML + CSS + JS, Google Fonts (Fraunces + Inter)
   with system fallbacks. No copied website, logo, or copy — everything original.
 - **Form:** 3-step wizard (property → tenancy → your details) with progress
@@ -36,6 +49,20 @@ challenge (brief received Sat 5 Dec 2026, 22:08 UTC; deadline Sun 6 Dec 2026,
     every deal; reassures tenants that contract, rent and rights continue.
   - Sticky mobile call-to-action, Open Graph tags, offer-range calculator in
     the hero (annual rent × type factor, ±10% range, honest disclaimer).
+
+## Screenshots
+
+**Homepage — full page (desktop)**
+
+![Homepage, full page](screenshots/home-full.jpg)
+
+**Tenants page — full page**
+
+![Tenants page, full page](screenshots/tenants-full.jpg)
+
+**Homepage — full page (mobile)**
+
+![Homepage on mobile, full page](screenshots/home-mobile.jpg)
 
 ## Brand identity (created for this challenge)
 
@@ -56,6 +83,8 @@ huurbaken/
   app.js              — i18n dictionary, calculators, form wizard, mobile menu
   assets/logo.svg     — Huurbaken logo
   assets/favicon.svg  — favicon
+  assets/img/         — property photos (hero, property types, tenants)
+  screenshots/        — full-page screenshots + video thumbnail
   README.md           — this file
 ```
 
