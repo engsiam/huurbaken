@@ -7,7 +7,7 @@ challenge (brief received Sat 5 Dec 2026, 22:08 UTC; deadline Sun 6 Dec 2026,
 
 ## What was built
 
-- **Complete bilingual website** — Dutch (default) + English, working language
+- **Complete bilingual website** — English (default) + Dutch, working language
   switch (NL/EN buttons in the header, choice saved in localStorage).
 - **Pages/sections:** Hero + rent calculator, trust bar, How it works (3 steps),
   Why Huurbaken, What we buy (4 property types), owner testimonials, FAQ
@@ -67,48 +67,6 @@ in localStorage), Google Fonts (Fraunces + Inter), hand-written SVG logo,
 Netlify Forms for lead capture, static hosting (Netlify). Chosen for speed,
 zero build risk and instant load — the site's job is conversion, not tech
 showcase.
-
-## Still to do before submitting (needs Shohrab)
-
-1. **Review the site** — open `index.html` (or a local server) and check
-   Dutch copy, calculator and mobile view.
-2. **Deploy to a live HTTPS link** — easiest: Netlify drag-and-drop of this
-   folder in his own browser tab (his Netlify sign-in lives there — do NOT
-   use a new cloud-browser window), or Vercel. Any static host works.
-3. **Git repository** — GitHub account `engsiam` is signed out in his browser;
-   he signs in, Muse creates the repo and pushes this folder.
-4. **Reply to Tamzid's email** (thread `1a24840570d57ade`,
-   `tamzid@marstark.com`) with the live link + repo link + logo files,
-   colour codes and font names (all in this README).
-
-## Submission reply — draft (send as a reply to Tamzid's email)
-
-> Hi Tamzid,
->
-> Thank you for the challenge — here is my submission for Huurbaken:
->
-> 1. Live website: [PASTE LIVE HTTPS LINK]
-> 2. Git repository: [PASTE REPO LINK]
-> 3. Brand identity:
->    - Logo: `assets/logo.svg` (also in the repo) — house + beacon mark
->    - Favicon: `assets/favicon.svg`
->    - Colours: Navy #0F2A43, Navy-2 #163A5C, Amber #E8A33D, Off-white #F7F4EF
->    - Fonts: Fraunces (headings), Inter (body)
->
-> The site is fully bilingual (Dutch + English, working language switch),
-> responsive, and built around one goal: property owners leaving their
-> details for a free, no-obligation offer within 24 hours. Beyond the brief,
-> I added the business logic an owner actually needs before leaving details:
-> a rent-based offer calculator with a transparent breakdown of the four
-> pricing factors, a "sell or keep renting?" comparison tool, a 3-step lead
-> form (property → tenancy → contact), and a dedicated page for tenants —
-> the other stakeholder in every deal. All content is original test data —
-> Huurbaken is a fictional company created for this brief.
->
-> Built with HTML/CSS/JS and AI assistance (Muse), as allowed in the brief.
->
-> Best regards,
-> Shohrab Hossain
 
 ## Test data note
 
