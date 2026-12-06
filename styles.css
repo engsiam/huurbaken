@@ -113,7 +113,7 @@ nav.main-nav a:hover { color: var(--amber-dark); }
 .stars { color: var(--amber); letter-spacing: 2px; }
 
 /* FAQ */
-.faq-list { margin-top: 32px; max-width: 780px; }
+.faq-list { margin-top: 36px; }
 .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
 .faq-item summary { cursor: pointer; padding: 18px 20px; font-weight: 700; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
 .faq-item summary::-webkit-details-marker { display: none; }
@@ -160,8 +160,8 @@ footer.site a:hover { color: var(--amber); }
 }
 
 /* --- Extras: transparency, comparison, wizard, sticky CTA --- */
-.factors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.factor { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.factors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+.factor { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
 .factor .icon { font-size: 1.6rem; margin-bottom: 10px; }
 .factor h3 { font-size: 1.05rem; margin-bottom: 6px; }
 .factor p { color: var(--muted); font-size: .93rem; }
@@ -205,4 +205,4 @@ footer.site a:hover { color: var(--amber); }
   .header-inner { position: relative; }
   .header-actions { order: 2; margin-left: auto; }
   .menu-btn { display: block; order: 3; margin-left: 10px; }
-               }
+}
