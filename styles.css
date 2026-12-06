@@ -219,3 +219,63 @@ footer.site a:hover { color: var(--amber); }
   .brand img { height: 31px; }
   .lang-switch button { padding: 5px 8px; }
 }
+
+/* ============ Modern layer: motion, depth, distinct sections ============ */
+::selection { background: var(--amber); color: var(--navy); }
+header { transition: box-shadow .3s ease; }
+header.scrolled { box-shadow: 0 10px 28px rgba(15,42,67,.12); }
+
+/* Buttons: gradient + lift */
+.btn { background: linear-gradient(180deg, #f2b45c, var(--amber)); box-shadow: 0 6px 16px rgba(232,163,61,.35); transition: transform .25s ease, box-shadow .25s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(232,163,61,.42); }
+.btn-navy { background: linear-gradient(180deg, var(--navy-2), var(--navy)); box-shadow: 0 6px 16px rgba(15,42,67,.3); }
+.btn-navy:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(15,42,67,.35); }
+.btn-ghost { box-shadow: none; }
+.btn-ghost:hover { transform: translateY(-2px); }
+
+/* Kicker gets an amber dash */
+.section-kicker { display: flex; align-items: center; gap: 10px; }
+.section-kicker::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: var(--amber); flex-shrink: 0; }
+
+/* Hero entrance + living glow */
+@keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pulseGlow { 0%, 100% { opacity: .8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+.hero-grid > * { animation: riseIn .8s ease both; }
+.hero-grid > *:last-child { animation-delay: .15s; }
+.hero::after { animation: pulseGlow 9s ease-in-out infinite; }
+
+/* Cards lift on hover */
+.step, .buy-card, .quote, .factor { transition: transform .3s ease, box-shadow .3s ease; }
+.step:hover, .buy-card:hover, .quote:hover, .factor:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(15,42,67,.16); }
+
+/* Why: richer navy, glass cards, icon chips */
+.why { background: radial-gradient(900px 480px at 88% -10%, rgba(232,163,61,.20), transparent 60%), linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); }
+.why-card { transition: transform .3s ease, border-color .3s ease, background .3s ease; }
+.why-card:hover { transform: translateY(-5px); border-color: rgba(232,163,61,.55); background: rgba(255,255,255,.09); }
+.why-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: rgba(232,163,61,.16); font-size: 1.35rem; margin-bottom: 14px; }
+
+/* Transparency: white band + numbered factors */
+section.transparency { background: var(--white); }
+.factors-grid { counter-reset: factor; }
+.factor { position: relative; overflow: hidden; }
+.factor::before { counter-increment: factor; content: "0" counter(factor); position: absolute; top: 14px; right: 18px; font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; font-weight: 700; color: rgba(232,163,61,.5); }
+
+/* What we buy: gradient icon tiles */
+.buy-card .icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #fdf0da, #f7e0b2); font-size: 1.55rem; }
+
+/* Testimonials: warm band + big quote mark */
+section.voices { background: linear-gradient(180deg, #fbf2df 0%, var(--paper) 100%); }
+.quote { position: relative; overflow: hidden; }
+.quote::before { content: "\201C"; position: absolute; top: -6px; right: 16px; font-family: "Fraunces", Georgia, serif; font-size: 4.6rem; line-height: 1; color: rgba(232,163,61,.35); }
+
+/* FAQ toggle animation */
+.faq-item summary::after { transition: transform .25s ease; }
+.faq-item[open ] summary::after { transform: rotate(45deg); }
+
+/* Scroll reveal (JS adds .reveal; removed again after animating) */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease var(--d, 0s), transform .7s cubic-bezier(.22,.61,.36,1) var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-grid > *, .hero::after { animation: none; }
+}

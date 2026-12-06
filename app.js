@@ -454,3 +454,35 @@ if (leadForm) {
 }
 
 applyLang(lang);
+
+/* Scroll reveal + header shadow (modern layer) */
+(function () {
+  var header = document.querySelector("header");
+  if (header) addEventListener("scroll", function () { header.classList.toggle("scrolled", scrollY > 8); }, { passive: true });
+  if (!("IntersectionObserver" in window)) return;
+  var els = document.querySelectorAll(".section-kicker, .section-title, .section-sub, .step, .why-card, .factor, .buy-card, .quote, .faq-item, .compare-wrap, .lead-form, .trust-grid > div");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add("in");
+      io.unobserve(el);
+      setTimeout(function () { el.classList.remove("reveal", "in"); }, 1000);
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el, i) {
+    el.classList.add("reveal");
+    el.style.setProperty("--d", (i % 4) * 0.08 + "s");
+    io.observe(el);
+  });
+  /* Failsafe: anything on screen that the observer missed still appears */
+  setInterval(function () {
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) {
+        el.classList.add("in");
+        setTimeout(function () { el.classList.remove("reveal", "in"); }, 1000);
+      }
+    });
+  }, 1200);
+})();
