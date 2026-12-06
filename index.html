@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huurbaken — Verkoop uw verhuurde woning direct | Sell your rented property</title>
+  <meta name="description" content="Huurbaken koopt verhuurde woningen en gebouwen rechtstreeks van eigenaren. Bod binnen 24 uur, geen makelaarskosten. / Huurbaken buys rented property directly from owners. Offer within 24 hours.">
+  <meta property="og:title" content="Huurbaken — Verkoop uw verhuurde woning direct">
+  <meta property="og:description" content="Wij kopen verhuurde woningen rechtstreeks van eigenaren. Bod binnen 24 uur, geen makelaarskosten, huurders blijven wonen.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Huurbaken — home"><img src="assets/logo.svg" alt="Huurbaken logo" height="44"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#hoe" data-i18n="nav.how">Hoe het werkt</a>
+      <a href="#waarom" data-i18n="nav.why">Waarom Huurbaken</a>
+      <a href="#kopen" data-i18n="nav.buy">Wat wij kopen</a>
+      <a href="#faq" data-i18n="nav.faq">Veelgestelde vragen</a>
+      <a href="huurders.html" data-i18n="nav.tenants">Voor huurders</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language / Taal">
+        <button type="button" data-lang="nl" class="active">NL</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn" href="#bod" data-i18n="nav.cta">Gratis bod aanvragen</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO + CALCULATOR -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 data-i18n="hero.title">Verkoop uw verhuurde woning — <em>direct, snel en zonder gedoe.</em></h1>
+        <p class="lead" data-i18n="hero.lead">Huurbaken koopt verhuurde woningen en gebouwen rechtstreeks van eigenaren. Geen makelaar, geen bezichtigingen met tientallen kijkers, geen maanden wachten — binnen 24 uur een vrijblijvend bod.</p>
+        <ul class="hero-points">
+          <li data-i18n="hero.p1">Bod binnen 24 uur</li>
+          <li data-i18n="hero.p2">Geen makelaarskosten</li>
+          <li data-i18n="hero.p3">Huurders blijven gewoon wonen</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn" href="#bod" data-i18n="hero.cta1">Vraag uw gratis bod aan</a>
+          <a class="btn btn-ghost" href="#hoe" data-i18n="hero.cta2" style="border-color:#fff;color:#fff">Zo werkt het</a>
+        </div>
+        <p class="hero-note" data-i18n="hero.note">Vrijblijvend · Geen verborgen kosten · Uw gegevens blijven privé</p>
+      </div>
+      <div class="calc-card" aria-label="Calculator">
+        <h3 data-i18n="calc.title">Bereken uw indicatie</h3>
+        <p data-i18n="calc.sub">Een eerste schatting op basis van uw huurinkomsten. Het definitieve bod volgt na een korte check van uw pand.</p>
+        <form id="calcForm">
+          <div class="field">
+            <label for="calcType" data-i18n="calc.type">Type pand</label>
+            <select id="calcType">
+              <option value="apartment" data-i18n="calc.type1">Appartement</option>
+              <option value="house" data-i18n="calc.type2">Eengezinswoning</option>
+              <option value="commercial" data-i18n="calc.type3">Bedrijfsgebouw / kantoor</option>
+              <option value="portfolio" data-i18n="calc.type4">Portefeuille (meerdere panden)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calcRent" data-i18n="calc.rent">Maandelijkse huurinkomsten (€)</label>
+            <div class="range-row">
+              <input type="range" id="calcRentRange" min="300" max="10000" step="50" value="1500" oninput="document.getElementById('calcRent').value=this.value;document.getElementById('calcRentOut').textContent='€ '+Number(this.value).toLocaleString('nl-NL')">
+              <output id="calcRentOut">€ 1.500</output>
+            </div>
+            <input type="number" id="calcRent" min="0" value="1500" style="margin-top:8px" oninput="document.getElementById('calcRentRange').value=this.value;document.getElementById('calcRentOut').textContent='€ '+Number(this.value).toLocaleString('nl-NL')">
+          </div>
+          <button class="btn btn-navy" type="submit" style="width:100%" data-i18n="calc.btn">Bereken indicatie</button>
+        </form>
+        <div class="calc-result" id="calcResult">
+          <span data-i18n="calc.result">Indicatieve waarde</span><br>
+          <strong id="calcValue"></strong>
+          <small data-i18n="calc.disclaimer">Indicatie op basis van een factor op de jaarhuur. Geen bindend bod — locatie, staat en huurcontract bepalen de uiteindelijke prijs.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust">
+    <div class="container trust-grid">
+      <div><strong>320+</strong><span data-i18n="trust.1">Panden aangekocht</span></div>
+      <div><strong data-i18n="trust.2n">24 uur</strong><span data-i18n="trust.2">Gemiddelde tijd tot bod</span></div>
+      <div><strong data-i18n="trust.3n">4 weken</strong><span data-i18n="trust.3">Uitbetaling na akkoord</span></div>
+      <div><strong>€ 0</strong><span data-i18n="trust.4">Makelaarskosten</span></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="hoe">
+    <div class="container">
+      <p class="section-kicker" data-i18n="how.kicker">Hoe het werkt</p>
+      <h2 class="section-title" data-i18n="how.title">Van aanvraag tot uitbetaling in drie stappen</h2>
+      <p class="section-sub" data-i18n="how.sub">U hoeft geen makelaar in te schakelen en geen bezichtigingen te organiseren. Wij regelen alles — u kiest zelf of u akkoord gaat.</p>
+      <div class="steps-grid">
+        <div class="step"><div class="step-num">1</div><h3 data-i18n="step1.t">Vertel ons over uw pand</h3><p data-i18n="step1.p">Vul het formulier hieronder in: adres, type pand, huurinkomsten en huurcontract. Dat duurt nog geen 5 minuten.</p><span class="time" data-i18n="step1.time">5 minuten van uw tijd</span></div>
+        <div class="step"><div class="step-num">2</div><h3 data-i18n="step2.t">Ontvang binnen 24 uur een bod</h3><p data-i18n="step2.p">Wij beoordelen uw pand op locatie, staat en huurinkomsten en sturen u een eerlijk, vrijblijvend bod — met uitleg hoe het is opgebouwd.</p><span class="time" data-i18n="step2.time">Binnen 24 uur</span></div>
+        <div class="step"><div class="step-num">3</div><h3 data-i18n="step3.t">Notaris &amp; uitbetaling</h3><p data-i18n="step3.p">Gaat u akkoord? Dan regelen wij de notaris en alle papieren. De koopsom staat meestal binnen 4 weken op uw rekening.</p><span class="time" data-i18n="step3.time">Vaak binnen 4 weken</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why" id="waarom">
+    <div class="container">
+      <p class="section-kicker" data-i18n="why.kicker">Waarom Huurbaken</p>
+      <h2 class="section-title" style="color:#fff" data-i18n="why.title">Verkopen zonder de rompslomp van de open markt</h2>
+      <p class="section-sub" data-i18n="why.sub">Een verhuurd pand verkopen via de open markt is traag en onzeker. Wij kopen zelf — dus geen ketens, geen afhakers, geen verrassingen.</p>
+      <div class="why-grid">
+        <div class="why-card"><h3 data-i18n="why1.t">Zekerheid in plaats van onzekerheid</h3><p data-i18n="why1.p">Wij zijn zelf de koper. Geen financieringsvoorbehoud van een onbekende partij die op het laatste moment afhaakt.</p></div>
+        <div class="why-card"><h3 data-i18n="why2.t">Snel en discreet</h3><p data-i18n="why2.p">Geen verkoopbord in de tuin, geen stroom kijkers door het huis van uw huurders. Alles verloopt rustig en privé.</p></div>
+        <div class="why-card"><h3 data-i18n="why3.t">Eerlijke prijs, helder uitgelegd</h3><p data-i18n="why3.p">Ons bod is gebaseerd op huurinkomsten, locatie en staat — en wij laten u zien hoe wij eraan komen. Geen kleine lettertjes.</p></div>
+        <div class="why-card"><h3 data-i18n="why4.t">Huurders blijven beschermd</h3><p data-i18n="why4.p">Het huurcontract loopt gewoon door. Uw huurders houden al hun rechten en merken alleen dat de verhuurder verandert.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- HOW WE CALCULATE (transparency) -->
+  <section style="padding-top:0">
+    <div class="container">
+      <p class="section-kicker" data-i18n="factors.kicker">Transparantie</p>
+      <h2 class="section-title" data-i18n="factors.title">Zo berekenen wij uw bod</h2>
+      <p class="section-sub" data-i18n="factors.sub">Geen black box. Vier factoren bepalen uw bod — en bij uw bod krijgt u de volledige berekening te zien.</p>
+      <div class="factors-grid">
+        <div class="factor"><div class="icon">📈</div><h3 data-i18n="factor1.t">Huurinkomsten</h3><p data-i18n="factor1.p">Uw jaarhuur is de basis. Wij vermenigvuldigen die met een factor per type pand (bijvoorbeeld ×14 voor een appartement).</p></div>
+        <div class="factor"><div class="icon">📍</div><h3 data-i18n="factor2.t">Locatie</h3><p data-i18n="factor2.p">Vraag en prijzen in de buurt tellen mee — een pand in een gewilde wijk levert meer op.</p></div>
+        <div class="factor"><div class="icon">🧱</div><h3 data-i18n="factor3.t">Staat van het pand</h3><p data-i18n="factor3.p">Goed onderhouden panden krijgen een plus. Achterstallig onderhoud verrekenen wij eerlijk — u hoeft niets te repareren.</p></div>
+        <div class="factor"><div class="icon">📄</div><h3 data-i18n="factor4.t">Huurcontract</h3><p data-i18n="factor4.p">Een stabiel, langlopend contract geeft zekerheid — en werkt dus in uw voordeel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE BUY -->
+  <section id="kopen">
+    <div class="container">
+      <p class="section-kicker" data-i18n="buy.kicker">Wat wij kopen</p>
+      <h2 class="section-title" data-i18n="buy.title">Van één appartement tot een complete portefeuille</h2>
+      <p class="section-sub" data-i18n="buy.sub">Wij kopen verhuurd vastgoed in heel Duitsland — groot en klein, in de stad en daarbuiten.</p>
+      <div class="buy-grid">
+        <div class="buy-card"><div class="icon">🏢</div><h3 data-i18n="buy1.t">Appartementen</h3><p data-i18n="buy1.p">Verhuurde appartementen, van studio tot ruime gezinswoning.</p></div>
+        <div class="buy-card"><div class="icon">🏠</div><h3 data-i18n="buy2.t">Eengezinswoningen</h3><p data-i18n="buy2.p">Vrijstaande en rijwoningen met een lopend huurcontract.</p></div>
+        <div class="buy-card"><div class="icon">🏬</div><h3 data-i18n="buy3.t">Bedrijfsgebouwen</h3><p data-i18n="buy3.p">Kantoren, winkels en bedrijfsruimtes met huurders.</p></div>
+        <div class="buy-card"><div class="icon">🗂️</div><h3 data-i18n="buy4.t">Portefeuilles</h3><p data-i18n="buy4.p">Meerdere panden tegelijk — wij nemen de hele portefeuille in één keer over.</p></div>
+      </div>
+
+      <div style="margin-top:56px">
+        <p class="section-kicker" data-i18n="quotes.kicker">Wat eigenaren zeggen</p>
+        <h2 class="section-title" data-i18n="quotes.title">Eigenaren die vóór u verkochten</h2>
+        <div class="quotes">
+          <div class="quote"><div class="stars">★★★★★</div><p data-i18n="q1">“Binnen een dag had ik een bod. Geen makelaar, geen bezichtigingen — en mijn huurders merkten er niets van.”</p><footer><span data-i18n="q1.who">Familie De Vries — Utrecht</span><span data-i18n="q1.sub">Verkocht een verhuurd appartement</span></footer></div>
+          <div class="quote"><div class="stars">★★★★★</div><p data-i18n="q2">“Na maanden wachten op de open markt was het binnen vier weken geregeld. De uitleg van het bod was helder.”</p><footer><span data-i18n="q2.who">M. Jansen — Rotterdam</span><span data-i18n="q2.sub">Verkocht een eengezinswoning</span></footer></div>
+          <div class="quote"><div class="stars">★★★★★</div><p data-i18n="q3">“Wij wilden onze portefeuille in één keer overdragen. Huurbaken deed één bod voor alles — dat scheelde enorm veel werk.”</p><footer><span data-i18n="q3.who">Vastgoedpartners BV — Berlijn</span><span data-i18n="q3.sub">Verkocht een portefeuille van 6 panden</span></footer></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SELL OR KEEP RENTING -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="compare-wrap">
+        <p class="section-kicker" data-i18n="compare.kicker">Vergelijk zelf</p>
+        <h2 class="section-title" data-i18n="compare.title">Verkopen of blijven verhuren?</h2>
+        <p class="section-sub" data-i18n="compare.sub">Reken het zelf door. Links ziet u wat verhuren u over de jaren oplevert — vóór belasting. Rechts uw indicatie als u nu aan ons verkoopt.</p>
+        <div class="compare-inputs">
+          <div class="field"><label for="cmpRent" data-i18n="compare.rent">Maandelijkse huur (€)</label><input type="number" id="cmpRent" value="1500" min="0"></div>
+          <div class="field"><label for="cmpYears" data-i18n="compare.years">Aantal jaren</label><input type="number" id="cmpYears" value="5" min="1" max="30"></div>
+          <div class="field"><label for="cmpCosts" data-i18n="compare.costs">Onderhoud &amp; kosten per jaar (€)</label><input type="number" id="cmpCosts" value="1200" min="0"></div>
+        </div>
+        <button class="btn" type="button" id="cmpBtn" style="margin-top:6px" data-i18n="compare.btn">Vergelijk</button>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h3 data-i18n="compare.keep.t">Blijven verhuren</h3>
+            <div class="amount" id="cmpKeep">€ 0</div>
+            <span data-i18n="compare.keep.per">over 5 jaar, vóór belasting</span>
+            <ul>
+              <li data-i18n="compare.keep.l1">− Onderhoud &amp; kosten zijn verrekend</li>
+              <li data-i18n="compare.keep.l2">Leegstand en wanbetalers blijven uw risico</li>
+              <li data-i18n="compare.keep.l3">U blijft verhuurder — met al het regelwerk</li>
+            </ul>
+          </div>
+          <div class="compare-card sell">
+            <h3 data-i18n="compare.sell.t">Nu verkopen aan Huurbaken</h3>
+            <div class="amount" id="cmpSell">€ 0</div>
+            <span data-i18n="compare.sell.per">indicatie — binnen ±4 weken op uw rekening</span>
+            <ul>
+              <li data-i18n="compare.sell.l1">Geen onderhoud, geen leegstand, geen regelwerk</li>
+              <li data-i18n="compare.sell.l2">Geen makelaarskosten</li>
+              <li data-i18n="compare.sell.l3">Zekerheid: wij zijn zelf de koper</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin-top:16px;font-size:.88rem;color:#9fb4c4" data-i18n="compare.note">Indicatieve vergelijking op basis van uw invoer. Aan de uitkomst kunnen geen rechten worden ontleend.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="container">
+      <p class="section-kicker" data-i18n="faq.kicker">Veelgestelde vragen</p>
+      <h2 class="section-title" data-i18n="faq.title">Vragen? Hier vindt u het antwoord</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary data-i18n="faq1.q">Wat gebeurt er met mijn huurders?</summary><p data-i18n="faq1.a">Niets verandert voor uw huurders: het huurcontract, de huurprijs en alle rechten blijven gewoon bestaan. Alleen de verhuurder verandert — Huurbaken neemt de verhuur en het onderhoud over.</p></details>
+        <details class="faq-item"><summary data-i18n="faq2.q">Is het bod echt vrijblijvend?</summary><p data-i18n="faq2.a">Ja. U vraagt een bod aan, wij sturen het binnen 24 uur en u beslist in alle rust. Gaat u niet akkoord, dan gebeurt er niets — en u betaalt niets.</p></details>
+        <details class="faq-item"><summary data-i18n="faq3.q">Wat kost het mij?</summary><p data-i18n="faq3.a">U betaalt geen makelaarskosten. De notariskosten voor de overdracht nemen wij voor onze rekening. Wat wij bieden, is wat u ontvangt.</p></details>
+        <details class="faq-item"><summary data-i18n="faq4.q">Hoe snel kan de verkoop rond zijn?</summary><p data-i18n="faq4.a">Na uw akkoord regelen wij de notaris en de papieren. In de praktijk staat de koopsom meestal binnen 4 weken op uw rekening.</p></details>
+        <details class="faq-item"><summary data-i18n="faq5.q">Kopen jullie ook panden met achterstallig onderhoud?</summary><p data-i18n="faq5.a">Ja. De staat van het pand nemen wij mee in het bod — ook panden die een opknapbeurt nodig hebben. U hoeft niets te repareren vóór de verkoop.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD FORM -->
+  <section class="lead" id="bod">
+    <div class="container lead-grid">
+      <div>
+        <p class="section-kicker" data-i18n="lead.kicker">Gratis bod aanvragen</p>
+        <h2 class="section-title" data-i18n="lead.title">Laat uw gegevens achter — wij nemen binnen 24 uur contact op</h2>
+        <p class="section-sub" data-i18n="lead.sub">Vrijblijvend en vertrouwelijk. Wij gebruiken uw gegevens alleen om uw bod samen te stellen.</p>
+        <ul class="contact-list">
+          <li><strong data-i18n="contact.t">Liever direct contact?</strong></li>
+          <li><strong data-i18n="contact.email">E-mail</strong><br><a href="mailto:info@huurbaken.de">info@huurbaken.de</a></li>
+          <li><strong data-i18n="contact.phone">Telefoon</strong><br><a href="tel:+493000000000">+49 30 000 000 00</a></li>
+          <li><strong data-i18n="contact.hours">Bereikbaar</strong><br><span data-i18n="contact.hours.v">ma–vr, 09:00–17:00</span></li>
+        </ul>
+      </div>
+      <form class="lead-form" id="leadForm" name="lead" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="lead">
+        <div class="wizard-progress">
+          <div class="wp-step active" data-wp="1" data-i18n="wizard.s1">1 · Uw pand</div>
+          <div class="wp-step" data-wp="2" data-i18n="wizard.s2">2 · Verhuur</div>
+          <div class="wp-step" data-wp="3" data-i18n="wizard.s3">3 · Uw gegevens</div>
+        </div>
+        <div class="wstep active" data-step="1">
+          <div class="field"><label for="fType" data-i18n="lead.type">Type pand</label>
+            <select id="fType" name="type">
+              <option value="apartment" data-i18n="calc.type1">Appartement</option>
+              <option value="house" data-i18n="calc.type2">Eengezinswoning</option>
+              <option value="commercial" data-i18n="calc.type3">Bedrijfsgebouw / kantoor</option>
+              <option value="portfolio" data-i18n="calc.type4">Portefeuille (meerdere panden)</option>
+            </select>
+          </div>
+          <div class="field"><label for="fAddress" data-i18n="lead.address">Adres van het pand</label><input id="fAddress" name="address" required autocomplete="street-address"></div>
+          <div class="field"><label for="fCity" data-i18n="lead.city">Plaats van het pand</label><input id="fCity" name="city" autocomplete="address-level2"></div>
+          <div class="wizard-nav"><button class="btn btn-navy" type="button" data-next data-i18n="wizard.next">Verder</button></div>
+        </div>
+        <div class="wstep" data-step="2">
+          <div class="field"><label for="fRent" data-i18n="lead.rent">Maandelijkse huur (€)</label><input id="fRent" name="rent" type="number" min="0"></div>
+          <div class="field"><label for="fTenancy" data-i18n="lead.tenancy">Huurcontract</label>
+            <select id="fTenancy" name="tenancy">
+              <option value="permanent" data-i18n="lead.tenancy1">Vast contract (onbepaalde tijd)</option>
+              <option value="temporary" data-i18n="lead.tenancy2">Tijdelijk contract</option>
+              <option value="vacant" data-i18n="lead.tenancy3">Momenteel leegstaand</option>
+            </select>
+          </div>
+          <div class="field"><label for="fCondition" data-i18n="lead.condition">Staat van het pand</label>
+            <select id="fCondition" name="condition">
+              <option value="good" data-i18n="lead.cond1">Goed onderhouden</option>
+              <option value="fair" data-i18n="lead.cond2">Redelijk — klein werk nodig</option>
+              <option value="renovation" data-i18n="lead.cond3">Opknapbeurt nodig</option>
+            </select>
+          </div>
+          <div class="wizard-nav"><button class="btn-back" type="button" data-back data-i18n="wizard.back">Terug</button><button class="btn btn-navy" type="button" data-next data-i18n="wizard.next">Verder</button></div>
+        </div>
+        <div class="wstep" data-step="3">
+          <div class="form-row">
+            <div class="field"><label for="fName" data-i18n="lead.name">Uw naam</label><input id="fName" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="fEmail" data-i18n="lead.email">E-mailadres</label><input id="fEmail" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="fPhone" data-i18n="lead.phone">Telefoonnummer</label><input id="fPhone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="fMsg" data-i18n="lead.msg">Vertel kort iets over uw pand (optioneel)</label><textarea id="fMsg" name="message" rows="3"></textarea></div>
+          <p class="check-line" data-i18n="lead.privacy">Door te verzenden gaat u akkoord met onze privacyverklaring (testdata — er worden geen echte gegevens opgeslagen).</p>
+          <div class="wizard-nav"><button class="btn-back" type="button" data-back data-i18n="wizard.back">Terug</button><button class="btn btn-navy" type="submit" data-i18n="wizard.submit">Vraag mijn gratis bod aan</button></div>
+          <div class="form-ok" id="formOk" data-i18n="lead.ok">Bedankt! Uw aanvraag is ontvangen. Wij nemen binnen 24 uur contact met u op.</div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logo.svg" alt="Huurbaken" style="height:40px;background:#fff;border-radius:8px;padding:4px 8px">
+        <p style="margin-top:14px" data-i18n="footer.about">Huurbaken koopt verhuurde woningen en gebouwen rechtstreeks van eigenaren — snel, eerlijk en zonder gedoe.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.nav">Navigatie</h4>
+        <a href="#hoe" data-i18n="nav.how">Hoe het werkt</a>
+        <a href="#waarom" data-i18n="nav.why">Waarom Huurbaken</a>
+        <a href="#kopen" data-i18n="nav.buy">Wat wij kopen</a>
+        <a href="#faq" data-i18n="nav.faq">Veelgestelde vragen</a>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contact">Contact</h4>
+        <a href="mailto:info@huurbaken.de">info@huurbaken.de</a>
+        <a href="tel:+493000000000">+49 30 000 000 00</a>
+        <a href="#bod" data-i18n="nav.cta">Gratis bod aanvragen</a>
+        <a href="huurders.html" data-i18n="nav.tenants">Voor huurders</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Huurbaken</span>
+      <span data-i18n="footer.note">Huurbaken is een fictief bedrijf, gemaakt als sollicitatieopdracht. Alle teksten, cijfers en referenties zijn testdata.</span>
+    </div>
+  </div>
+</footer>
+<a class="sticky-cta" href="#bod" data-i18n="nav.cta">Gratis bod aanvragen</a>
+<script src="app.js"></script>
+</body>
+</html>
