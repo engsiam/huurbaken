@@ -280,8 +280,8 @@ section.voices { background: linear-gradient(180deg, #fbf2df 0%, var(--paper) 10
   .hero-grid > *, .hero::after { animation: none; }
 }
 
-/* FAQ open icon: keep the plus, rotate it into a clean × (no dash swap) */
-.faq-item[open ] summary::after { content: "+"; transform: rotate(45deg); }
+/* FAQ open icon: plus when closed, minus when open (Shohrab's call — no ×) */
+.faq-item[open ] summary::after { content: "−"; transform: none; }
 
 /* Mobile rule (Shohrab): every card grid is 2-up and compact — no long 1-col scroll */
 @media (max-width: 900px) {
