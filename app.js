@@ -351,7 +351,7 @@ const I18N = {
   }
 };
 
-let lang = localStorage.getItem("huurbaken-lang") || "nl";
+let lang = localStorage.getItem("huurbaken-lang") || "en";
 
 function applyLang(l) {
   lang = l;
