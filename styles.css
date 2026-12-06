@@ -279,3 +279,23 @@ section.voices { background: linear-gradient(180deg, #fbf2df 0%, var(--paper) 10
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-grid > *, .hero::after { animation: none; }
 }
+
+/* FAQ open icon: keep the plus, rotate it into a clean × (no dash swap) */
+.faq-item[open ] summary::after { content: "+"; transform: rotate(45deg); }
+
+/* Mobile rule (Shohrab): every card grid is 2-up and compact — no long 1-col scroll */
+@media (max-width: 900px) {
+  .steps-grid, .why-grid, .quotes { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .buy-grid, .factors-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid, .why-grid, .buy-grid, .factors-grid, .quotes { gap: 14px; }
+  .step, .why-card, .buy-card, .quote, .factor { padding: 16px; }
+  .step h3, .why-card h3, .buy-card h3, .factor h3 { font-size: 1rem; }
+  .step p, .why-card p, .buy-card p, .quote p, .factor p { font-size: .88rem; }
+  .step-num { width: 36px; height: 36px; font-size: 1rem; margin-bottom: 10px; }
+  .buy-card .icon { width: 42px; height: 42px; font-size: 1.25rem; border-radius: 11px; }
+  .why-icon { width: 38px; height: 38px; font-size: 1.1rem; margin-bottom: 10px; }
+  .factor::before { font-size: 1.15rem; top: 10px; right: 12px; }
+  .quote::before { font-size: 3rem; top: -2px; right: 10px; }
+}
